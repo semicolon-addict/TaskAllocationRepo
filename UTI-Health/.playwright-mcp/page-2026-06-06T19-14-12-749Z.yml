@@ -1,0 +1,32 @@
+- generic [ref=e64]:
+  - complementary [ref=e65]:
+    - generic [ref=e66]:
+      - img [ref=e68]
+      - text: UTI Health
+    - navigation [ref=e71]:
+      - button "Dashboard" [ref=e72] [cursor=pointer]:
+        - img [ref=e73]
+        - text: Dashboard
+      - button "Tracking" [ref=e75] [cursor=pointer]:
+        - img [ref=e76]
+        - text: Tracking
+      - button "Profile" [ref=e77] [cursor=pointer]:
+        - img [ref=e78]
+        - text: Profile
+      - button "Education" [active] [ref=e82] [cursor=pointer]:
+        - img [ref=e83]
+        - text: Education
+      - button "Admin" [ref=e85] [cursor=pointer]:
+        - img [ref=e86]
+        - text: Admin
+    - button "Logout" [ref=e87] [cursor=pointer]:
+      - img [ref=e88]
+      - text: Logout
+  - main [ref=e92]:
+    - generic [ref=e184]:
+      - generic [ref=e186]:
+        - heading "Education" [level=1] [ref=e187]
+        - paragraph [ref=e188]: Sunday, June 7
+      - generic [ref=e189]:
+        - paragraph [ref=e190]: Could not load educational tips
+        - paragraph [ref=e191]: Your session could not be verified. Please log in again.

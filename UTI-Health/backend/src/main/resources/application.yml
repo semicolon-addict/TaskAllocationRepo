@@ -1,0 +1,35 @@
+server:
+  port: ${SERVER_PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/plain,text/css,application/javascript
+    min-response-size: 1024
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/uti_health}
+    username: ${SPRING_DATASOURCE_USERNAME:uti_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:uti_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+  cache:
+    type: redis
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-to-a-very-long-256-bit-secret-key-value}
+    access-ttl-minutes: ${JWT_ACCESS_TTL_MINUTES:60}
+    refresh-ttl-days: ${JWT_REFRESH_TTL_DAYS:7}
+  admin:
+    email: ${ADMIN_EMAIL:admin@uti.local}
+    password: ${ADMIN_PASSWORD:Admin@12345}
+  rate-limit:
+    requests-per-minute: ${RATE_LIMIT_REQUESTS_PER_MINUTE:120}

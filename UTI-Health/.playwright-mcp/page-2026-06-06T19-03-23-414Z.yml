@@ -1,0 +1,29 @@
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - img [ref=e7]
+        - text: UTI Health
+      - heading "Urinary health monitoring with risk-aware daily care." [level=1] [ref=e10]
+      - generic [ref=e11]:
+        - generic [ref=e12]:
+          - paragraph [ref=e13]: Risk
+          - paragraph [ref=e14]: Weighted onboarding and daily scores
+        - generic [ref=e15]:
+          - paragraph [ref=e16]: Alerts
+          - paragraph [ref=e17]: Runtime rules with linked guidance
+        - generic [ref=e18]:
+          - paragraph [ref=e19]: Trends
+          - paragraph [ref=e20]: Hydration, pain, temperature history
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - button "Register" [ref=e23] [cursor=pointer]
+        - button "Login" [ref=e24] [cursor=pointer]
+      - text: Email
+      - textbox "Email" [ref=e25]
+      - generic [ref=e26]: Password
+      - textbox "Password" [ref=e27]
+      - button "Create Account" [ref=e28] [cursor=pointer]:
+        - img [ref=e29]
+        - text: Create Account
+      - paragraph [ref=e32]: "Admin seed: admin@uti.local / Admin@12345"

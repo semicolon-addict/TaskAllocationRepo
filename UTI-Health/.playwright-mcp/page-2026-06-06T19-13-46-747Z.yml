@@ -1,0 +1,100 @@
+- generic [ref=e64]:
+  - complementary [ref=e65]:
+    - generic [ref=e66]:
+      - img [ref=e68]
+      - text: UTI Health
+    - navigation [ref=e71]:
+      - button "Dashboard" [ref=e72] [cursor=pointer]:
+        - img [ref=e73]
+        - text: Dashboard
+      - button "Tracking" [ref=e75] [cursor=pointer]:
+        - img [ref=e76]
+        - text: Tracking
+      - button "Profile" [ref=e77] [cursor=pointer]:
+        - img [ref=e78]
+        - text: Profile
+      - button "Education" [ref=e82] [cursor=pointer]:
+        - img [ref=e83]
+        - text: Education
+      - button "Admin" [ref=e85] [cursor=pointer]:
+        - img [ref=e86]
+        - text: Admin
+    - button "Logout" [ref=e87] [cursor=pointer]:
+      - img [ref=e88]
+      - text: Logout
+  - main [ref=e92]:
+    - generic [ref=e93]:
+      - generic [ref=e94]:
+        - generic [ref=e95]:
+          - heading "Dashboard" [level=1] [ref=e96]
+          - paragraph [ref=e97]: Sunday, June 7
+        - button "New Entry" [ref=e98] [cursor=pointer]:
+          - img [ref=e99]
+          - text: New Entry
+      - generic [ref=e100]:
+        - generic [ref=e101]:
+          - heading "Finish onboarding to unlock your dashboard" [level=2] [ref=e102]
+          - paragraph [ref=e103]: Start with the profile, then complete the risk assessment. You can do both from here.
+        - generic [ref=e104]:
+          - button "Health profile Start Add age, body metrics, daily water goal, and risk factors." [ref=e105] [cursor=pointer]:
+            - generic [ref=e106]:
+              - generic [ref=e107]:
+                - img [ref=e108]
+                - text: Health profile
+              - generic [ref=e112]: Start
+            - paragraph [ref=e113]: Add age, body metrics, daily water goal, and risk factors.
+          - button "Risk assessment Start Complete the symptom checklist so the dashboard has a baseline." [ref=e114] [cursor=pointer]:
+            - generic [ref=e115]:
+              - generic [ref=e116]:
+                - img [ref=e117]
+                - text: Risk assessment
+              - generic [ref=e120]: Start
+            - paragraph [ref=e121]: Complete the symptom checklist so the dashboard has a baseline.
+          - button "Daily monitoring Start Submit the first daily health entry after onboarding." [ref=e122] [cursor=pointer]:
+            - generic [ref=e123]:
+              - generic [ref=e124]:
+                - img [ref=e125]
+                - text: Daily monitoring
+              - generic [ref=e126]: Start
+            - paragraph [ref=e127]: Submit the first daily health entry after onboarding.
+      - generic [ref=e128]:
+        - generic [ref=e129]:
+          - paragraph [ref=e131]: Current Risk
+          - paragraph [ref=e132]: "0"
+          - generic [ref=e133]: LOW
+        - generic [ref=e134]:
+          - generic [ref=e135]:
+            - paragraph [ref=e136]: Water Progress
+            - img [ref=e138]
+          - paragraph [ref=e141]: 0 ml
+          - generic [ref=e142]: 0% of 0 ml
+        - generic [ref=e143]:
+          - generic [ref=e144]:
+            - paragraph [ref=e145]: Active Alerts
+            - img [ref=e147]
+          - paragraph [ref=e149]: "0"
+          - generic [ref=e150]: Open clinical signals
+        - generic [ref=e151]:
+          - generic [ref=e152]:
+            - paragraph [ref=e153]: Education
+            - img [ref=e155]
+          - paragraph [ref=e157]: "5"
+          - generic [ref=e158]: Published articles
+      - generic [ref=e159]:
+        - generic [ref=e160]:
+          - heading "7-Day Trend" [level=2] [ref=e161]
+          - generic [ref=e164]:
+            - img [ref=e165]
+            - list [ref=e170]:
+              - listitem [ref=e171]:
+                - img [ref=e172]
+                - text: Risk
+              - listitem [ref=e174]:
+                - img [ref=e175]
+                - text: Water
+              - listitem [ref=e177]:
+                - img [ref=e178]
+                - text: Pain
+        - generic [ref=e180]:
+          - heading "Active Alerts" [level=2] [ref=e181]
+          - paragraph [ref=e183]: No active alerts.
