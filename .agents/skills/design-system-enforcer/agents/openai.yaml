@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design System Enforcer"
+  short_description: "Keep UI consistent and accessible"
+  default_prompt: "Apply the Design System Enforcer workflow to this ClosureOS task and report risks, evidence and next actions."

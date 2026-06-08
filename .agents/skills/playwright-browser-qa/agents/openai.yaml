@@ -1,0 +1,4 @@
+interface:
+  display_name: "Playwright Browser QA"
+  short_description: "Validate real browser workflows"
+  default_prompt: "Apply the Playwright Browser QA workflow to this ClosureOS task and report risks, evidence and next actions."

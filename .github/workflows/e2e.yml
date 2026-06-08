@@ -1,0 +1,38 @@
+name: Staging E2E Smoke
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2 * * 1-5"
+
+permissions:
+  contents: read
+
+jobs:
+  case-creation:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Happy-path case creation
+        env:
+          E2E_API_BASE_URL: ${{ vars.E2E_API_BASE_URL }}
+          E2E_HR_ACCESS_TOKEN: ${{ secrets.E2E_HR_ACCESS_TOKEN }}
+          E2E_EMPLOYEE_ID: ${{ vars.E2E_EMPLOYEE_ID }}
+          E2E_WEB_BASE_URL: ${{ vars.E2E_WEB_BASE_URL }}
+        run: pnpm exec playwright test tests/e2e/case-creation.spec.ts tests/accessibility/foundation-page.spec.ts --project=chromium
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-artifacts
+          path: |
+            playwright-report
+            test-results

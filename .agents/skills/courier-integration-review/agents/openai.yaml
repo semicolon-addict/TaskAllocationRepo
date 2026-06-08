@@ -1,0 +1,4 @@
+interface:
+  display_name: "Courier Integration Review"
+  short_description: "Review delivery provider reliability"
+  default_prompt: "Apply the Courier Integration Review workflow to this ClosureOS task and report risks, evidence and next actions."

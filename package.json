@@ -1,0 +1,22 @@
+{
+  "name": "closureos",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "format:check": "prettier --check \"apps/web/**/*.{ts,tsx,css}\" \"packages/**/*.{ts,tsx,json}\" \"*.json\"",
+    "format": "prettier --write \"apps/web/**/*.{ts,tsx,css}\" \"packages/**/*.{ts,tsx,json}\" \"*.json\"",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.0",
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.0",
+    "@playwright/test": "^1.49.0",
+    "@axe-core/playwright": "^4.10.0"
+  }
+}

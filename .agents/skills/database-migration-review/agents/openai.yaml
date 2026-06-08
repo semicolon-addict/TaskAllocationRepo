@@ -1,0 +1,4 @@
+interface:
+  display_name: "Database Migration Review"
+  short_description: "Review migrations for integrity and locks"
+  default_prompt: "Apply the Database Migration Review workflow to this ClosureOS task and report risks, evidence and next actions."

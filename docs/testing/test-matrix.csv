@@ -1,0 +1,14 @@
+risk,scenario,unit,integration,e2e,security,contract,resilience
+Cross-tenant access,Internal user requests another tenant case,yes,yes,no,yes,no,no
+Former employee isolation,Former employee requests another case,yes,yes,yes,yes,no,no
+Service isolation,Service principal uses wrong organisation context,yes,yes,no,yes,no,no
+Snapshot integrity,Attempt to update immutable employment snapshot,yes,yes,no,yes,no,no
+Approval integrity,Duplicate approval submission,yes,yes,yes,yes,no,yes
+Document release,Released version overwrite,yes,yes,yes,yes,no,no
+PDF protection,Wrong password and watermark,yes,yes,yes,yes,no,no
+Courier events,Duplicate and out-of-order webhook,yes,yes,no,yes,yes,yes
+Worker failure,Crash after business commit,yes,yes,no,no,no,yes
+Scheduler failure,Leader connection loss and missed windows,yes,yes,no,no,no,yes
+Migration,Upgrade previous release and backfill snapshot,no,yes,no,no,no,yes
+Accessibility,Keyboard and axe employee journey,no,no,yes,no,no,no
+Performance,Case read queue and webhook budget,no,no,no,no,no,yes

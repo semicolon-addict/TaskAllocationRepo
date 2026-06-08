@@ -1,0 +1,4 @@
+interface:
+  display_name: "Access Control Review"
+  short_description: "Build and test authorization decisions"
+  default_prompt: "Apply the Access Control Review workflow to this ClosureOS task and report risks, evidence and next actions."

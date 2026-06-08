@@ -1,0 +1,100 @@
+# ClosureOS local blueprint archives and non-shipping references
+/ClosureOS_Production_Blueprint*.zip
+/docs/assets/reference-images/generated/
+/docs/assets/reference-images/user-provided-inspiration/
+/docs/assets/reference-images/index.html
+/docs/assets/reference-images/reference-manifest.csv
+/research-dumps/
+/design-drafts/
+/screenshots/
+/artifacts/
+/output/
+
+# Local Codex installations and caches. Repository-owned .agents/skills stays tracked.
+/.codex/
+/.codex-home/
+/.agent/
+/.agent-cache/
+/agents-local/
+/local-skills/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+.secrets/
+credentials/
+credentials.json
+
+# Node / Next
+node_modules/
+.pnpm-store/
+.next/
+out/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+.vercel/
+storybook-static/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+blob-report/
+allure-results/
+allure-report/
+.nyc_output/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local data
+*.sqlite
+*.sqlite3
+*.db
+.local-data/
+docker-data/
+postgres-data/
+redis-data/
+minio-data/
+keycloak-data/
+
+# Logs / temporary
+*.log
+logs/
+tmp/
+temp/
+.cache/
+*.tmp
+*.bak

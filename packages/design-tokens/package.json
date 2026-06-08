@@ -1,0 +1,13 @@
+{
+  "name": "@closureos/design-tokens",
+  "private": true,
+  "files": [
+    "tokens.json"
+  ],
+  "scripts": {
+    "build": "node -e \"JSON.parse(require('fs').readFileSync('tokens.json','utf8'))\"",
+    "lint": "node -e \"JSON.parse(require('fs').readFileSync('tokens.json','utf8'))\"",
+    "typecheck": "node -e \"process.exit(0)\"",
+    "test": "node -e \"const t=JSON.parse(require('fs').readFileSync('tokens.json')); if(!t.color||!t.motion) process.exit(1)\""
+  }
+}

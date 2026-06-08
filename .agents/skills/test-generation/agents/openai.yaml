@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Generation"
+  short_description: "Create risk-focused tests"
+  default_prompt: "Apply the Test Generation workflow to this ClosureOS task and report risks, evidence and next actions."

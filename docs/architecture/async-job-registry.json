@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "jobs": [
+    {
+      "job_type": "generate_document",
+      "trigger": "HR-approved document request and frozen source data",
+      "payload_schema": {
+        "organisation_id": "uuid",
+        "case_id": "uuid",
+        "document_id": "uuid",
+        "document_version_id": "uuid",
+        "template_version_id": "uuid",
+        "generation_input_hash": "sha256"
+      },
+      "max_attempts": 5,
+      "backoff_seconds": [
+        5,
+        15,
+        45,
+        135,
+        405
+      ],
+      "compensation": "mark version FAILED; preserve prior release; clean temporary object",
+      "idempotency_key": "document-version:{document_version_id}:generate:{generation_input_hash}"
+    },
+    {
+      "job_type": "encrypt_pdf",
+      "trigger": "authorised protected-copy request for released master",
+      "payload_schema": {
+        "organisation_id": "uuid",
+        "case_id": "uuid",
+        "document_version_id": "uuid",
+        "copy_id": "string",
+        "recipient_user_id": "uuid",
+        "master_sha256": "sha256",
+        "watermark_profile": "string"
+      },
+      "max_attempts": 5,
+      "backoff_seconds": [
+        5,
+        15,
+        45,
+        135,
+        405
+      ],
+      "compensation": "delete/tag temporary copy, revoke password secret, master unchanged",
+      "idempotency_key": "document-copy:{copy_id}:protect:{master_sha256}"
+    },
+    {
+      "job_type": "send_notification",
+      "trigger": "notifications_outbox row becomes available",
+      "payload_schema": {
+        "organisation_id": "uuid",
+        "notification_outbox_id": "uuid",
+        "channel": "enum",
+        "template_code": "string",
+        "template_version": "int",
+        "recipient_reference": "opaque-string"
+      },
+      "max_attempts": 8,
+      "backoff": "10 seconds exponential x2 capped 1800 seconds; honour Retry-After",
+      "compensation": "no business rollback; dead-letter and operator-approved alternate channel",
+      "idempotency_key": "notification:{notification_outbox_id}:{channel}"
+    },
+    {
+      "job_type": "create_courier_order",
+      "trigger": "verified delivery order READY",
+      "payload_schema": {
+        "organisation_id": "uuid",
+        "delivery_order_id": "uuid",
+        "shipment_id": "uuid",
+        "provider_code": "string",
+        "merchant_reference": "string",
+        "package_hash": "sha256"
+      },
+      "max_attempts": 6,
+      "backoff_seconds": [
+        5,
+        20,
+        60,
+        180,
+        600,
+        1800
+      ],
+      "compensation": "query/adopt remote order by merchant reference; reconcile local failure; cancel through new job if business cancels",
+      "idempotency_key": "courier:{provider_code}:{delivery_order_id}:{package_hash}"
+    },
+    {
+      "job_type": "reconcile_webhook",
+      "trigger": "webhook inbox RECEIVED/FAILED or scheduled stale shipment",
+      "payload_schema": {
+        "provider_code": "string",
+        "webhook_inbox_id": "uuid",
+        "payload_hash": "sha256"
+      },
+      "max_attempts": 10,
+      "backoff": "5 seconds exponential x2 capped 900 seconds",
+      "compensation": "quarantine invalid payload; never regress status; poll provider and append reconciliation event",
+      "idempotency_key": "webhook:{provider_code}:{payload_hash}"
+    },
+    {
+      "job_type": "close_case",
+      "trigger": "closure gate satisfied",
+      "payload_schema": {
+        "organisation_id": "uuid",
+        "case_id": "uuid",
+        "expected_row_version": "int",
+        "closure_evaluation_hash": "sha256"
+      },
+      "max_attempts": 4,
+      "backoff_seconds": [
+        2,
+        10,
+        30,
+        120
+      ],
+      "compensation": "remain READY_FOR_CLOSURE on transaction failure; later discrepancy uses controlled reopen",
+      "idempotency_key": "case:{case_id}:close:{closure_evaluation_hash}"
+    }
+  ]
+}

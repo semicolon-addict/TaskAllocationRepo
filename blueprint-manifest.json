@@ -1,0 +1,86 @@
+{
+  "project": "ClosureOS",
+  "version": "2.0",
+  "prepared": "2026-06-05",
+  "purpose": "Implementation-ready production foundation blueprint",
+  "database": {
+    "migration_sql_files": 15,
+    "tables_defined": 61,
+    "rls_policies_defined": 208,
+    "forced_rls": true,
+    "tenant_key_rule": "organisation_id on every tenant-owned row"
+  },
+  "skills": [
+    "access-control-review",
+    "accessibility-review",
+    "api-contract-review",
+    "architecture-review-gate",
+    "courier-integration-review",
+    "database-migration-review",
+    "design-system-enforcer",
+    "document-security-review",
+    "execution-plan-authoring",
+    "incident-debugging",
+    "maintainability-quality-gate",
+    "motion-implementation",
+    "performance-budget-review",
+    "playwright-browser-qa",
+    "product-specification",
+    "release-readiness",
+    "repository-intelligence",
+    "test-generation",
+    "ui-from-reference"
+  ],
+  "ci_workflows": [
+    "backend.yml",
+    "blueprint.yml",
+    "container.yml",
+    "deploy-staging.yml",
+    "e2e.yml",
+    "frontend.yml",
+    "security.yml"
+  ],
+  "test_layers": [
+    "unit",
+    "integration",
+    "e2e",
+    "contract",
+    "performance",
+    "security",
+    "accessibility"
+  ],
+  "validation": {
+    "blueprint": "passed",
+    "postgresql_syntax": "passed",
+    "json_and_yaml": "passed",
+    "ruff": "passed",
+    "mypy_strict": "passed",
+    "maintainability_gate": "passed",
+    "api_unit_tests": {
+      "passed": 13,
+      "coverage_percent": 97.81
+    },
+    "worker_unit_tests": {
+      "passed": 23,
+      "coverage_percent": 94.51
+    },
+    "contract_and_security_tests": {
+      "passed": 9
+    },
+    "total_executed_tests": 45,
+    "postgres_integration": "defined_not_executed_in_artifact_environment",
+    "frontend_build": "defined_not_executed_due_package_registry_unavailable",
+    "playwright_staging": "defined_not_executed_requires_staging_credentials",
+    "container_build": "defined_not_executed_no_docker_daemon"
+  },
+  "artifact": {
+    "file_count_before_zip": 357,
+    "folder_count": 106
+  },
+  "notes": [
+    "Reference images are internal inspiration and are ignored by Git.",
+    "Repository-owned .agents/skills remain tracked.",
+    "Production provider activation requires procurement, security and legal approval.",
+    "No unexecuted check is represented as passed."
+  ]
+}

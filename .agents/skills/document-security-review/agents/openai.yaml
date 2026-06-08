@@ -1,0 +1,4 @@
+interface:
+  display_name: "Document Security Review"
+  short_description: "Review secure document lifecycle"
+  default_prompt: "Apply the Document Security Review workflow to this ClosureOS task and report risks, evidence and next actions."

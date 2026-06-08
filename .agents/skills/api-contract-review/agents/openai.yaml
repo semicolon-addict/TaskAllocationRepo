@@ -1,0 +1,4 @@
+interface:
+  display_name: "API Contract Review"
+  short_description: "Review stable and secure API contracts"
+  default_prompt: "Apply the API Contract Review workflow to this ClosureOS task and report risks, evidence and next actions."

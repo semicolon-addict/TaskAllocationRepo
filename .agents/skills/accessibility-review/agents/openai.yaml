@@ -1,0 +1,4 @@
+interface:
+  display_name: "Accessibility Review"
+  short_description: "Review WCAG-critical interaction"
+  default_prompt: "Apply the Accessibility Review workflow to this ClosureOS task and report risks, evidence and next actions."

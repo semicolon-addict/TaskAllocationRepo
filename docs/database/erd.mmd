@@ -1,0 +1,21 @@
+erDiagram
+  ORGANISATION ||--o{ USER : contains
+  ORGANISATION ||--o{ EMPLOYEE : contains
+  EMPLOYEE ||--o{ EMPLOYMENT_SNAPSHOT : captured_as
+  EMPLOYEE ||--o{ SEPARATION_CASE : has
+  EMPLOYMENT_SNAPSHOT ||--|| SEPARATION_CASE : basis_for
+  WORKFLOW_VERSION ||--o{ WORKFLOW_INSTANCE : instantiated_as
+  SEPARATION_CASE ||--|| WORKFLOW_INSTANCE : controls
+  WORKFLOW_INSTANCE ||--o{ TASK_INSTANCE : contains
+  TASK_INSTANCE ||--o{ APPROVAL_REQUEST : may_require
+  APPROVAL_REQUEST ||--o{ APPROVAL_DECISION : receives
+  SEPARATION_CASE ||--o{ EXCEPTION : has
+  SEPARATION_CASE ||--o{ DOCUMENT : owns
+  DOCUMENT ||--o{ DOCUMENT_VERSION : versioned_as
+  DOCUMENT_VERSION ||--o{ DOCUMENT_COPY_EVENT : distributed_as
+  SEPARATION_CASE ||--o{ DELIVERY_ORDER : may_have
+  DELIVERY_ORDER ||--o{ SHIPMENT : fulfilled_by
+  SHIPMENT ||--o{ SHIPMENT_EVENT : tracks
+  SHIPMENT ||--o| PROOF_OF_DELIVERY : proves
+  SEPARATION_CASE ||--o{ AUDIT_EVENT : records
+  SEPARATION_CASE ||--o{ OUTBOX_EVENT : emits

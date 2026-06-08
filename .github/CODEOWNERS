@@ -1,0 +1,10 @@
+# Replace placeholders with real teams before production.
+AGENTS.md @closureos-maintainers
+RULES.md @closureos-maintainers
+docs/database/ @closureos-database-owners @closureos-security
+docs/architecture/auth* @closureos-security
+docs/architecture/document* @closureos-security @closureos-document-owners
+apps/api/app/core/ @closureos-security
+packages/contracts/python/closureos_contracts/courier.py @closureos-delivery-owners
+.github/workflows/ @closureos-platform-owners
+infrastructure/ @closureos-platform-owners @closureos-security

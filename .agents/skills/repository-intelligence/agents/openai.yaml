@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repository Intelligence"
+  short_description: "Inspect the repository before changing it"
+  default_prompt: "Apply the Repository Intelligence workflow to this ClosureOS task and report risks, evidence and next actions."

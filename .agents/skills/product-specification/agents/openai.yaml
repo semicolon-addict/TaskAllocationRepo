@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Specification"
+  short_description: "Turn product ideas into testable scope"
+  default_prompt: "Apply the Product Specification workflow to this ClosureOS task and report risks, evidence and next actions."

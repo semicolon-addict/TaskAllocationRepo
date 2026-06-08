@@ -1,0 +1,20 @@
+INSERT INTO iam.permissions (code, description) VALUES
+('user.read','Read scoped user directory'),
+('access.manage','Manage roles and temporary grants'),
+('employee.read','Read scoped employee information'),
+('case.read','Read authorised separation cases'),
+('case.create','Create separation cases'),
+('case.update','Update authorised cases'),
+('workflow.manage','Manage workflow definitions and published versions'),
+('approval.manager','Approve manager clearance'),
+('approval.finance','Approve finance clearance'),
+('approval.hr','Approve HR closure'),
+('document.manage','Generate, review and release documents'),
+('document.audit','Review document access history'),
+('delivery.manage','Create and manage deliveries'),
+('notification.manage','Review and retry notification delivery'),
+('settlement.read','Read employee-visible or scoped settlement data'),
+('settlement.manage','Import, review and approve settlement data'),
+('legal.hold.manage','Create and release legal holds'),
+('audit.read','Read audit events')
+ON CONFLICT (code) DO NOTHING;

@@ -1,0 +1,70 @@
+name: Backend CI
+
+on:
+  pull_request:
+    paths:
+      - "apps/api/**"
+      - "apps/worker/**"
+      - "packages/contracts/python/**"
+      - "docs/database/**"
+      - "tests/unit/**"
+      - "tests/integration/**"
+      - ".github/workflows/backend.yml"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  api-worker:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: closureos_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d closureos_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      CLOSUREOS_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/closureos_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: API lint and type checks
+        working-directory: apps/api
+        run: |
+          uv sync --extra dev
+          uv run ruff check app ../../tests/unit/api
+          uv run mypy app
+          uv run pytest ../../tests/unit/api --cov=app --cov-fail-under=80
+
+      - name: Worker lint and type checks
+        working-directory: apps/worker
+        run: |
+          uv sync --extra dev
+          uv run ruff check app ../../tests/unit/worker
+          uv run mypy app
+          uv run pytest ../../tests/unit/worker --cov=app --cov-fail-under=80
+
+      - name: Contract unit tests
+        run: |
+          uv venv .venv-contracts
+          uv pip install --python .venv-contracts/bin/python -r requirements-test.txt
+          PYTHONPATH=packages/contracts/python .venv-contracts/bin/python -m pytest tests/unit/contracts
+
+      - name: Migration dry-run and integration tests against PostgreSQL
+        run: |
+          uv venv .venv-integration
+          uv pip install --python .venv-integration/bin/python -r requirements-test.txt
+          .venv-integration/bin/python -m pytest tests/integration -v

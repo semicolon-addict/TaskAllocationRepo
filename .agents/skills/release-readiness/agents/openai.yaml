@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Readiness"
+  short_description: "Decide whether a release may proceed"
+  default_prompt: "Apply the Release Readiness workflow to this ClosureOS task and report risks, evidence and next actions."

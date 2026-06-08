@@ -1,0 +1,23 @@
+flowchart TD
+  A[Separation initiated] --> B[Capture employee snapshot]
+  B --> C[Select workflow version]
+  C --> D[Employee actions]
+  D --> E{Parallel clearances}
+  E --> M[Manager]
+  E --> I[IT]
+  E --> F[Finance]
+  E --> AD[Administration]
+  M --> X{Blocking exception?}
+  I --> X
+  F --> X
+  AD --> X
+  X -- Yes --> R[Remediation and approval]
+  R --> X
+  X -- No --> H[Final HR review]
+  H --> G[Generate and release documents]
+  G --> P{Physical delivery?}
+  P -- No --> DL[Secure download]
+  P -- Yes --> C1[Courier delivery]
+  DL --> Z[Closure evaluation]
+  C1 --> Z
+  Z --> CL[Closed]

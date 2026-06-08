@@ -1,0 +1,26 @@
+name: Blueprint Quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validation dependencies
+        run: python -m pip install -r requirements-test.txt
+      - name: Validate blueprint structure
+        run: python tools/validate-blueprint.py
+      - name: Maintainability quality gate
+        run: python tools/anti-slop-check.py
+      - name: Contract and security policy tests
+        run: python -m pytest tests/contract tests/security

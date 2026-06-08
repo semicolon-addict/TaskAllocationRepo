@@ -1,0 +1,73 @@
+{
+  "components": {
+    "StatusBadge": [
+      "Default",
+      "AllStatuses",
+      "Unknown",
+      "LongLabel",
+      "HighContrast",
+      "ReducedMotion"
+    ],
+    "CaseCard": [
+      "Default",
+      "Selected",
+      "Overdue",
+      "Blocked",
+      "NoOwner",
+      "Loading",
+      "Redacted",
+      "Mobile",
+      "ReducedMotion"
+    ],
+    "TaskRow": [
+      "Ready",
+      "InProgress",
+      "Waiting",
+      "Submitted",
+      "Returned",
+      "Approved",
+      "Overdue",
+      "DependencyLocked",
+      "Error",
+      "ReducedMotion"
+    ],
+    "ApprovalPanel": [
+      "Pending",
+      "Submitting",
+      "Approved",
+      "Rejected",
+      "Returned",
+      "Conflict",
+      "Expired",
+      "PermissionDenied",
+      "ReducedMotion"
+    ],
+    "DocumentDownload": [
+      "Unavailable",
+      "Generating",
+      "Ready",
+      "StepUpRequired",
+      "PasswordReveal",
+      "Expired",
+      "Superseded",
+      "Revoked",
+      "Denied",
+      "ReducedMotion"
+    ],
+    "ShipmentTimeline": [
+      "NoShipment",
+      "Pickup",
+      "InTransit",
+      "Attempted",
+      "Delayed",
+      "Delivered",
+      "Returned",
+      "Lost",
+      "Unknown",
+      "EmployeeView",
+      "ReducedMotion"
+    ]
+  },
+  "viewports": [375, 768, 1280],
+  "globalModes": ["light", "dark-navigation", "high-contrast", "reduced-motion"]
+}

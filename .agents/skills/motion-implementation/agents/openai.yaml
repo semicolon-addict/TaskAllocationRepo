@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion Implementation"
+  short_description: "Build purposeful accessible motion"
+  default_prompt: "Apply the Motion Implementation workflow to this ClosureOS task and report risks, evidence and next actions."

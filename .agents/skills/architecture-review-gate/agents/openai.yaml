@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture Review Gate"
+  short_description: "Review boundaries and production tradeoffs"
+  default_prompt: "Apply the Architecture Review Gate workflow to this ClosureOS task and report risks, evidence and next actions."

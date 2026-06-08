@@ -1,0 +1,4 @@
+interface:
+  display_name: "Execution Plan Authoring"
+  short_description: "Create implementation-ready plans"
+  default_prompt: "Apply the Execution Plan Authoring workflow to this ClosureOS task and report risks, evidence and next actions."

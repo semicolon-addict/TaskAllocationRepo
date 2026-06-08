@@ -1,0 +1,40 @@
+name: Deploy Staging
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: Immutable image tag or commit SHA
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: closureos-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_STAGING_DEPLOY_ROLE_ARN }}
+          aws-region: ap-south-1
+      - name: Run migration task
+        run: |
+          echo "Invoke the versioned ECS migration task for ${{ inputs.image_tag }}"
+          echo "The real command is added with the AWS account/task identifiers during Phase 1."
+      - name: Deploy web, API and worker services
+        run: |
+          echo "Deploy immutable images for ${{ inputs.image_tag }} to staging ECS services."
+      - name: Verify readiness and migration version
+        run: |
+          curl --fail --retry 12 --retry-delay 10 "${{ vars.STAGING_API_URL }}/ready"
+      - name: Record deployment
+        run: |
+          echo "Record image digests, migration revision, actor and timestamp in deployment audit."

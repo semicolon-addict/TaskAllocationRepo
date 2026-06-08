@@ -1,0 +1,4 @@
+interface:
+  display_name: "Performance Budget Review"
+  short_description: "Review measurable performance impact"
+  default_prompt: "Apply the Performance Budget Review workflow to this ClosureOS task and report risks, evidence and next actions."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintainability Quality Gate"
+  short_description: "Prevent AI slop and unmaintainable generated code"
+  default_prompt: "Review this ClosureOS change for AI slop, duplication, placeholders, overengineering, hidden failure and maintainability. Simplify it and provide concrete verification evidence."

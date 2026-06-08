@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI from Reference"
+  short_description: "Translate references into original UI"
+  default_prompt: "Apply the UI from Reference workflow to this ClosureOS task and report risks, evidence and next actions."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Incident Debugging"
+  short_description: "Investigate incidents without damaging evidence"
+  default_prompt: "Apply the Incident Debugging workflow to this ClosureOS task and report risks, evidence and next actions."
